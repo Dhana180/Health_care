@@ -1,0 +1,90 @@
+.health-text{
+  color: blue;
+}
+.plus-text{
+  color: green;
+}
+.navbar-nav{
+  gap: 8px;
+}
+.footer-links a {
+  text-decoration: none; 
+  color: silver;          
+}
+
+  html, body {
+  overflow-x: hidden;
+}
+ body {
+  background: linear-gradient(
+    180deg,
+    #f0f7ff 0%,   /* near-white blue */
+    #cfe4ff 50%,  /* sky blue */
+    #f0f7ff 100%
+  );
+}
+/* ======================
+   TEXT CONTRAST FIX FOR DARK BLUE BACKGROUND
+   ====================== */
+
+/* Default text color */
+body {
+  color: #e6eef8; /* soft white-blue for readability */
+}
+.fw
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+  color: #ffffff;
+}
+
+/* Muted text */
+
+/* Paragraphs */
+p {
+  color: #e0e8f3;
+}
+
+/* Section titles */
+.text-primary {
+  color: #66aaff !important; /* professional medical blue */
+}
+
+.text-success {
+  color: #4ade80 !important; /* clean medical green */
+}
+
+/* Cards stay readable */
+.card {
+  background-color: #ffffff;
+  color: #1f2937;
+}
+
+/* Card text */
+.card p {
+  color: #374151;
+}
+
+/* Accordion fixes */
+.accordion-item {
+  background-color: #ffffff;
+  border: none;
+}
+
+.accordion-button {
+  background-color: #ffffff;
+  color: #1e3a8a;
+}
+
+.accordion-button:not(.collapsed) {
+  background-color: #eaf2ff;
+  color: #1e3a8a;
+}
+
+.accordion-body {
+  color: #374151;
+}
+
+/* Images shadow enhancement */
+img {
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}

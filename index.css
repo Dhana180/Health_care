@@ -1,0 +1,46 @@
+.health-text{
+  color: blue;
+}
+.plus-text{
+  color: green;
+}
+.navbar-nav{
+  gap: 8px;
+}
+.head-card {
+  background: url('./pp.jpg') center / cover no-repeat;
+  height: 500px;
+  position: relative;
+}
+.head-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+}
+.head-content {
+  position: relative;
+  z-index: 2;
+  max-width: 600px;
+}
+.footer-links a {
+  text-decoration: none; 
+  color: silver;          
+}
+
+@media (max-width: 576px) {
+  .head-card {
+    height: 320px;
+  }
+  .head-content {
+    max-width: 90%;
+    padding: 0 16px;
+  }
+  .head-content h1 {
+    font-size: 1.6rem;
+  }
+  .head-content p {
+    font-size: 0.95rem;
+  }
+}
+

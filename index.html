@@ -1,0 +1,666 @@
+<!doctype html> 
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home | HealthPlus</title>
+  <link rel="icon" href="./pp.jpg">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+  <style>
+ body {
+  background: linear-gradient(
+    180deg,
+    #f0f7ff 0%,   /* near-white blue */
+    #cfe4ff 50%,  /* sky blue */
+    #f0f7ff 100%
+  );
+}
+    /* ================= ANIMATIONS ================= */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Initial hidden state */
+    .animate {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+
+    /* When visible */
+    .animate.show {
+      animation: fadeUp 0.8s ease forwards;
+    }
+
+    /* Hero animation */
+    .head-content h1 {
+      animation: fadeUp 1s ease forwards;
+    }
+
+    .head-content p {
+      animation: fadeUp 1.2s ease forwards;
+    }
+
+    /* Card hover animation */
+    .card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+    }
+    
+    html, body {
+  overflow-x: hidden;
+}
+.how-works .step-card {
+  position: relative;
+}
+
+/* Arrow after each card except last */
+.how-works .step-card {
+  position: relative;
+}
+
+/* Big arrow */
+.how-works .step-card::after {
+  content: "→→";
+  position: absolute;
+  top: 50%;
+  right: -40px;
+  transform: translateY(-50%);
+  font-size: 32px;
+  font-weight: 800;
+  color: #0d6efd; /* strong blue */
+}
+
+/* Remove arrow from last card */
+.how-works .step-card:last-child::after {
+  content: "";
+}
+
+/* Hide arrows on mobile */
+@media (max-width: 767px) {
+  .how-works .step-card::after {
+    display: none;
+  }
+}
+/* ================= EMERGENCY STRIP ================= */
+.emergency-strip {
+  background: linear-gradient(90deg, #0d6efd, #4da3ff);
+  padding: 6px 0;
+  overflow: hidden;
+}
+
+.emergency-marquee {
+  display: inline-block;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  animation: marqueeSlide 12s linear infinite, softBlink 2s infinite;
+}
+
+.emergency-marquee a {
+  color: #fff;
+  text-decoration: underline;
+  font-weight: 700;
+}
+
+/* Smooth marquee */
+@keyframes marqueeSlide {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+/* Subtle blink */
+@keyframes softBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.75; }
+}
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div id="navbar" ></div>
+<!-- EMERGENCY MARQUEE -->
+<div class="emergency-strip">
+  <div class="emergency-marquee">
+    🚑 Emergency Call: <a href="tel:+919014033384">+91 9014033384</a> &nbsp; • &nbsp;
+    🚑 Emergency Call: <a href="tel:+919014033384">+91 9014033384</a> &nbsp; • &nbsp;
+    🚑 Emergency Call: <a href="tel:+919014033384">+91 9014033384</a>
+  </div>
+</div>
+<!-- ================= DASHBOARDS ================= -->
+<section id="doctorLogin" class="d-none mt-5">
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-md-4">
+        <div class="card p-4 shadow">
+          <h4 class="fw-bold text-primary text-center mb-3">Login</h4>
+          <form onsubmit="handleDoctorLogin(event)">
+            <div class="mb-3">
+              <label class="form-label">ID/NAME</label>
+              <input type="text" id="doctorId" class="form-control" placeholder="Enter ID / NAME">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Password</label>
+              <input type="password" id="doctorPassword" class="form-control" placeholder="Enter password">
+            </div>
+            <p id="loginError" class="text-danger text-center"></p>
+            <button class="btn btn-primary w-100">Login</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PAGE BODY ================= -->
+<div id="pageBody">
+
+  <!-- HERO -->
+  <div class="row">
+    <div class="col-12">
+      <div class="head-card d-flex align-items-center justify-content-center text-center">
+       <div class="head-content text-white">
+  <h1 class="fw-bold">Cardiac Diagnostics</h1>
+  <p>Accurate heart testing and digital reports powered by modern diagnostic technology.</p>
+
+  <button class="btn btn-warning fw-bold px-4 mt-3" onclick="openBookTest()">
+    🩺 Book Test
+  </button>
+</div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ================= BOOK TEST SECTION ================= -->
+<section id="bookTestSection" class="d-none container py-5">
+
+  <!-- STEP 1 : PATIENT FORM -->
+  <div id="step1" class="card p-4 shadow">
+    <h3 class="text-primary fw-bold mb-3 text-center">Patient Details</h3>
+
+    <div class="row g-3">
+  <div class="col-md-6">
+    <label class="form-label">Patient Name</label>
+    <input type="text" class="form-control" id="pname">
+  </div>
+
+  <div class="col-md-6">
+    <label class="form-label">Gender</label>
+    <select class="form-select" id="gender">
+      <option value="">Select</option>
+      <option>Male</option>
+      <option>Female</option>
+    </select>
+  </div>
+
+  <div class="col-md-4">
+    <label class="form-label">Age</label>
+    <input type="number" class="form-control" id="age">
+  </div>
+
+  <div class="col-md-4">
+    <label class="form-label">DOB</label>
+    <input type="date" class="form-control" id="dob">
+  </div>
+  <div class="col-md-6">
+  <label class="form-label">Phone Number</label>
+  <input type="tel" class="form-control" id="phone" placeholder="Enter mobile number">
+</div>
+
+<div class="col-md-6">
+  <label class="form-label">Email</label>
+  <input type="email" class="form-control" id="email" placeholder="Enter email address">
+</div>
+
+  <div class="col-md-6">
+  <label class="form-label">Appointment Date</label>
+  <input type="date" class="form-control" id="appointmentDate">
+</div>
+
+
+  <div class="col-md-12">
+    <label class="form-label">Symptoms</label>
+    <textarea class="form-control" rows="3" id="symptoms"></textarea>
+  </div>
+</div>
+
+
+    <div class="text-end mt-4">
+      <button class="btn btn-primary px-4" onclick="goToStep2()">Next</button>
+    </div>
+  </div>
+<!-- OP ID CONFIRMATION -->
+<div id="opIdBox" class="container d-none mt-4">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card shadow-sm p-4 text-center">
+        <h5 class="text-success fw-bold mb-2">
+          ✅ Appointment Confirmed
+        </h5>
+        <p class="mb-1 text-muted">Your OP ID</p>
+        <h4 class="fw-bold text-primary" id="opIdText"></h4>
+        <small class="text-muted">
+          Please keep this OP ID for future reference
+        </small>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <!-- STEP 2 : DOCTORS -->
+  <div id="step2" class="d-none">
+    <h3 class="text-primary fw-bold mb-4 text-center">Select Doctor</h3>
+    <div class="row g-4" id="doctorCards"></div>
+  </div>
+
+</section>
+<script>
+function openBookTest() {
+  // hide main content
+  document.getElementById("pageBody").classList.add("d-none");
+
+  // hide all sections except navbar & footer
+  document.querySelectorAll(".pageContent").forEach(el => {
+    el.classList.add("d-none");
+  });
+
+  // show booking section
+  document.getElementById("bookTestSection").classList.remove("d-none");
+
+  // reset steps
+  document.getElementById("step1").classList.remove("d-none");
+  document.getElementById("step2").classList.add("d-none");
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function goToStep2() {
+  const name = document.getElementById("pname").value.trim();
+  const age = document.getElementById("age").value;
+  const gender = document.getElementById("gender").value;
+  const phone = document.getElementById("phone").value.trim();
+  const email = document.getElementById("email").value.trim();
+
+  if (!name || !age || !gender || !phone || !email) {
+    alert("Please fill all required fields");
+    return;
+  }
+
+  if (phone.length < 10) {
+    alert("Please enter a valid phone number");
+    return;
+  }
+
+  document.getElementById("step1").classList.add("d-none");
+  document.getElementById("step2").classList.remove("d-none");
+
+  loadDoctors();
+}
+
+</script>
+
+
+<!-- WHY CHOOSE -->
+<section class="container my-5 pageContent animate">
+  <div class="text-center mb-4">
+    <h2 class="fw-bold text-primary">Why Choose HealthPlus?</h2>
+    <p class="text-muted">Trusted cardiac diagnostics backed by technology and care.</p>
+  </div>
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="card p-4 shadow-sm h-100 text-center">
+        <h5 class="fw-bold text-success">Advanced Equipment</h5>
+        <p>
+          We use modern ECG, Echo, and monitoring systems to ensure accurate
+          diagnosis and reliable results.
+        </p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card p-4 shadow-sm h-100 text-center">
+        <h5 class="fw-bold text-primary">Expert Cardiologists</h5>
+        <p>
+          Our team includes experienced cardiologists and trained technicians
+          focused on patient safety and care.
+        </p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card p-4 shadow-sm h-100 text-center">
+        <h5 class="fw-bold text-success">Fast Digital Reports</h5>
+        <p>
+          Get test results quickly with secure digital access to reports
+          anytime, anywhere.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS (CONVERTED TO CARDS ONLY) -->
+<section class="bg-light py-5 pageContent animate">
+  <div class="container how-works">
+    <div class="text-center mb-4">
+      <h2 class="fw-bold text-primary">How It Works</h2>
+      <p class="text-muted">Simple steps for stress-free cardiac testing</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-3 step-card">
+        <div class="card h-100 p-4 text-center shadow-sm">
+          <h4 class="fw-bold text-success">Step 1</h4>
+          <p class="mb-0">Book your cardiac test online or at the center</p>
+        </div>
+      </div>
+
+      <div class="col-md-3 step-card">
+        <div class="card h-100 p-4 text-center shadow-sm">
+          <h4 class="fw-bold text-success">Step 2</h4>
+          <p class="mb-0">Undergo tests with expert supervision</p>
+        </div>
+      </div>
+
+      <div class="col-md-3 step-card">
+        <div class="card h-100 p-4 text-center shadow-sm">
+          <h4 class="fw-bold text-success">Step 3</h4>
+          <p class="mb-0">Doctors analyze results with precision</p>
+        </div>
+      </div>
+
+      <div class="col-md-3 step-card">
+        <div class="card h-100 p-4 text-center shadow-sm">
+          <h4 class="fw-bold text-success">Step 4</h4>
+          <p class="mb-0">View reports securely through the portal</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="container my-5 pageContent animate">
+  <div class="text-center mb-4">
+    <h2 class="fw-bold text-primary">What Our Patients Say</h2>
+  </div>
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="card p-4 shadow-sm h-100">
+        <p>
+          “The staff was professional and the reports were delivered on time.
+          Highly recommended for heart tests.”
+        </p>
+        <h6 class="fw-bold mb-0">– Rajesh Kumar</h6>
+        <small class="text-muted">Hyderabad</small>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card p-4 shadow-sm h-100">
+        <p>
+          “Excellent diagnostics and very clear explanation from the doctors.
+          Felt safe and confident.”
+        </p>
+        <h6 class="fw-bold mb-0">– Suma Reddy</h6>
+        <small class="text-muted">Secunderabad</small>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card p-4 shadow-sm h-100">
+        <p>
+          “Digital report access made it easy to consult my doctor remotely.
+          Great experience.”
+        </p>
+        <h6 class="fw-bold mb-0">– Anil Verma</h6>
+        <small class="text-muted">Hyderabad</small>
+      </div>
+    </div>
+  </div>
+</section>
+<div id="footer"></div>
+<!-- FOOTER -->
+<div id="footer"></div>
+
+<!-- ANIMATION SCRIPT -->
+<script>
+  const doctorLoginSection = document.getElementById("doctorLogin");
+  const footer = document.getElementById("footer");
+
+  if (doctorLoginSection && footer) {
+    const observer = new MutationObserver(() => {
+      if (!doctorLoginSection.classList.contains("d-none")) {
+        footer.classList.add("d-none");
+      } else {
+        footer.classList.remove("d-none");
+      }
+    });
+    observer.observe(doctorLoginSection, {
+      attributes: true,
+      attributeFilter: ["class"]
+    });
+  }
+  const animatedElements = document.querySelectorAll(".animate");
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("show");
+      }
+    });
+  }, { threshold: 0.2 });
+
+  animatedElements.forEach(el => observer.observe(el));
+</script>
+<script>
+async function loadDoctors() {
+  const container = document.getElementById("doctorCards");
+  container.innerHTML = "";
+
+  try {
+    const res = await fetch("./Doctors_Data.json"); 
+    const doctors = await res.json();
+
+    doctors.forEach(doc => {
+      const col = document.createElement("div");
+      col.className = "col-md-4";
+
+      col.innerHTML = `
+        <div class="card p-3 shadow text-center h-100">
+          <h5 class="fw-bold">${doc.Name}</h5>
+          <p>${doc.specialization}</p>
+          <p>Experience: ${doc.experience_years || doc.Experience || 0} Years</p>
+          <p class="fw-bold text-success">₹${doc.fee || 800}</p>
+
+          <button class="btn btn-success"
+  onclick="payNow('${doc.Name}', ${doc.fee || 800})">
+  💳 Pay & Book
+</button>
+
+      `;
+
+      container.appendChild(col);
+    });
+
+  } catch (err) {
+    console.error("Doctor load error:", err);
+    container.innerHTML = `
+      <p class="text-danger text-center">
+        Failed to load doctors
+      </p>
+    `;
+  }
+}
+</script>
+<script>
+let selectedDoctor = "";
+let selectedAmount = 0;
+
+function payNow(name, amount) {
+  selectedDoctor = name;
+  selectedAmount = amount;
+  const options = {
+    key:"rzp_test_S0cfplCvzKC0nm", 
+    amount: amount * 100,         
+    currency: "INR",
+    name: "HealthPlus Cardiac Diagnostics",
+    description: `Appointment with ${name}`,
+    image: "./pp.jpg",
+    handler: async function (response) {
+      // ✅ Payment SUCCESS
+      console.log("Payment ID:", response.razorpay_payment_id);
+
+      await confirmPayment(); 
+    },
+
+    prefill: {
+      name: document.getElementById("pname").value,
+    },
+
+    theme: {
+      color: "#0d6efd"
+    }
+  };
+
+  const rzp = new Razorpay(options);
+  rzp.open();
+}
+</script>
+<script type="module">
+  console.log("🔥 Firebase loaded");
+
+window.createNewCollection = async () => {
+  await addDoc(collection(db, "appointments"), {
+    test: "collection created",
+    created_at: serverTimestamp()
+  });
+  console.log("✅ appointments collection created");
+};
+
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.8.0/firebase-app.js";
+  import {
+    getFirestore,
+    collection,
+    addDoc,
+    serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/12.8.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCH9jwi3kHMe40F1gO0yRldbJfdCQoNLdo",
+    authDomain: "health-plus-c99c0.firebaseapp.com",
+    projectId: "health-plus-c99c0",
+    storageBucket: "health-plus-c99c0.firebasestorage.app",
+    messagingSenderId: "550352425349",
+    appId: "1:550352425349:web:046d1cbe6ea5cf630174ec"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+function generateOPId() {
+  const date = new Date();
+  const y = date.getFullYear().toString().slice(-2);
+  const m = String(date.getMonth() + 1).padStart(2, "0");
+  const d = String(date.getDate()).padStart(2, "0");
+  const rand = Math.floor(1000 + Math.random() * 9000);
+  return `OP-${y}${m}${d}-${rand}`;
+}
+
+  // 🔥 ONLY thing that happens on Pay click
+window.confirmPayment = async function () {
+  const patientName = document.getElementById("pname").value;
+  const appointmentDate = document.getElementById("appointmentDate").value;
+
+  // ✅ GENERATE DEFAULT OP ID
+  const opId = generateOPId();
+
+  try {
+    await addDoc(collection(db, "appointments"), {
+      op_id: opId,
+      patient_name: patientName,
+      age: document.getElementById("age").value,
+      gender: document.getElementById("gender").value,
+      phone: document.getElementById("phone").value,
+      email: document.getElementById("email").value,
+      symptoms: document.getElementById("symptoms").value,
+      appointment_date: appointmentDate,
+      doctor_name: selectedDoctor,
+      amount_paid: selectedAmount,
+      payment_status: "PAID",
+      created_at: serverTimestamp()
+    });
+
+    // ✅ STORE OP ID FOR DOWNLOAD
+    localStorage.setItem("latestOpId", opId);
+
+   // Show OP ID on screen
+document.getElementById("opIdText").innerText = opId;
+document.getElementById("opIdBox").classList.remove("d-none");
+
+// Optional simple alert
+alert("✅ Payment Successful");
+
+
+  } catch (err) {
+    console.error("❌ Appointment save failed:", err);
+    alert("❌ Failed to save appointment");
+    return;
+  }
+
+  // =========================
+  // 2️⃣ SAVE NOTIFICATION (NON-CRITICAL)
+  // =========================
+  try {
+    const formattedDate = new Date(appointmentDate).toLocaleDateString("en-IN", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric"
+    });
+
+    const formattedTime = new Date().toLocaleTimeString("en-IN", {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true
+    });
+
+    await addDoc(collection(db, "admin_notifications"), {
+  type: "appointment_booking",
+  patient_name: patientName,
+  doctor_name: selectedDoctor,
+  appointment_date: formattedDate,
+  appointment_time: formattedTime,
+  patient_phone: document.getElementById("phone").value,
+  read: false,
+  created_at: Date.now()
+});
+
+
+  } catch (err) {
+    // ⚠️ DO NOT BLOCK USER
+    console.warn("⚠️ Notification save failed:", err);
+  }
+};
+
+</script>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script src="layout.js"></script>
+<script src="login.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</body>
+</html>

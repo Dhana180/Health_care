@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Patient Dashboard</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="icon" href="./pp.jpg">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+<style>
+html,body{overflow-x:hidden;}
+body{
+  background:linear-gradient(180deg,#eaf3ff,#f7fbff);
+  font-family:"Times New Roman", serif;
+  color:#1f2937;
+}
+.container-fluid{padding:18px}
+
+/* ===== HEADER ===== */
+.dashboard-header{
+  background:linear-gradient(90deg,#2563eb,#4f46e5);
+  color:#fff;
+  border-radius:18px;
+  padding:16px 26px;
+  display:flex;
+  align-items:center;
+  position:relative;
+  box-shadow:0 12px 30px rgba(0,0,0,.25);
+}
+.dashboard-header img{width:44px;height:44px;border-radius:50%}
+.dashboard-title{
+  position:absolute;left:50%;transform:translateX(-50%);
+  font-size:24px;font-weight:600
+}
+#logoutBtn{
+  margin-left:auto;background:#fff;color:#2563eb;
+  border:none;border-radius:20px;padding:6px 22px;
+  font-weight:600;transition:.3s
+}
+#logoutBtn:hover{background:#1e40af;color:#fff}
+
+/* ===== GRID ===== */
+.dashboard-grid{
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  gap:16px;
+  margin-top:20px;
+}
+
+/* ===== CARD ===== */
+.card{
+  background:linear-gradient(180deg,#ffffff,#f3f8ff);
+  border-radius:18px;
+  padding:18px;
+  box-shadow:0 8px 20px rgba(0,0,0,.12);
+  transition:.35s;
+  position:relative;
+  overflow:hidden;
+}
+.card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(120deg,transparent,rgba(37,99,235,.08),transparent);
+  opacity:0;
+  transition:.35s;
+}
+.card:hover::before{opacity:1}
+.card:hover{
+  transform:translateY(-8px) scale(1.01);
+  box-shadow:0 20px 40px rgba(0,0,0,.22);
+}
+.center-card{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center
+}
+
+/* ===== SECTION HEADERS ===== */
+.section-header{
+  text-align:center;
+  padding:9px 14px;
+  font-weight:600;
+  border-radius:14px;
+  margin-bottom:14px;
+  font-size:14px;
+  color:#fff;
+  letter-spacing:.4px;
+  transition:.3s;
+}
+.section-header:hover{
+  transform:scale(1.04);
+  box-shadow:0 8px 18px rgba(0,0,0,.25);
+}
+.h-blue{background:linear-gradient(135deg,#60a5fa,#2563eb)}
+.h-green{background:linear-gradient(135deg,#34d399,#059669)}
+.h-purple{background:linear-gradient(135deg,#a78bfa,#7c3aed)}
+.h-orange{background:linear-gradient(135deg,#fb923c,#f97316)}
+.h-rose{background:linear-gradient(135deg,#fb7185,#e11d48)}
+
+/* ===== CHART ===== */
+.chart-box{
+  height:250px;
+  background:#f1f7ff;
+  border-radius:16px;
+  padding:10px
+}
+.chart-box canvas{height:185px!important}
+
+/* ===== SPANS ===== */
+.span-2{grid-column:span 2}
+.span-3{grid-column:span 3}
+.span-4{grid-column:span 4}
+.span-6{grid-column:span 6}
+.span-12{grid-column:span 12}
+
+/* ===== GENDER ===== */
+#genderCard.male{
+  background:linear-gradient(135deg,#e0edff,#c7ddff);
+  color:#1e3a8a;font-weight:700
+}
+#genderCard.female{
+  background:linear-gradient(135deg,#ffe4f0,#fbcfe8);
+  color:#9d174d;font-weight:700
+}
+
+/* ===== RISK ===== */
+#riskCard{
+  background:linear-gradient(135deg,#fee2e2,#fecaca);
+}
+#risk{font-size:32px;font-weight:800}
+
+/* ===== ACTIONS ===== */
+.action-bar{
+  margin-top:30px;
+  display:flex;
+  justify-content:center;
+  gap:26px;
+  flex-wrap:wrap
+}
+/* ===== FORCE EQUAL HEIGHT FOR FIRST ROW CARDS ===== */
+.center-card{
+  min-height: 110px;
+  justify-content: center;
+}
+
+/* keep gender styles intact */
+#genderCard.male,
+#genderCard.female{
+  min-height: 110px;
+}
+/* ===== COLORFUL TOP INFO CARDS ===== */
+.center-card{
+  min-height:110px;
+  border:1px solid rgba(255,255,255,.6);
+  background:linear-gradient(135deg,#ffffff,#eef5ff);
+}
+
+/* Patient ID */
+.center-card:nth-of-type(1){
+  background:linear-gradient(135deg,#e0f2fe,#bae6fd);
+  color:#075985;
+}
+
+/* Patient Name */
+.center-card:nth-of-type(2){
+  background:linear-gradient(135deg,#ecfeff,#cffafe);
+  color:#155e75;
+}
+
+/* Age */
+.center-card:nth-of-type(4){
+  background:linear-gradient(135deg,#fef9c3,#fde68a);
+  color:#854d0e;
+}
+
+/* Email */
+.center-card:nth-of-type(5){
+  background:linear-gradient(135deg,#f0fdf4,#bbf7d0);
+  color:#14532d;
+}
+
+/* Phone */
+.center-card:nth-of-type(6){
+  background:linear-gradient(135deg,#fdf2f8,#fbcfe8);
+  color:#9d174d;
+}
+
+/* Assigned Doctor */
+.center-card:nth-of-type(7){
+  background:linear-gradient(135deg,#ede9fe,#ddd6fe);
+  color:#4c1d95;
+}
+
+/* ===== GENDER (STRONG COLORS) ===== */
+#genderCard.male{
+  background:linear-gradient(135deg,#3b82f6,#1d4ed8);
+  color:#ffffff;
+  box-shadow:0 10px 26px rgba(37,99,235,.45);
+}
+
+#genderCard.female{
+  background:linear-gradient(135deg,#ec4899,#be185d);
+  color:#ffffff;
+  box-shadow:0 10px 26px rgba(236,72,153,.45);
+}
+
+/* ===== RISK CARD ENHANCED ===== */
+#riskCard{
+  background:linear-gradient(135deg,#fecaca,#f87171);
+  color:#7f1d1d;
+}
+#risk{
+  font-size:34px;
+  font-weight:900;
+}
+
+/* ===== HOVER GLOW EFFECT ===== */
+.card:hover{
+  box-shadow:
+    0 20px 40px rgba(0,0,0,.25),
+    0 0 0 2px rgba(59,130,246,.15);
+}
+
+/* ===== SOFT SHINE ANIMATION ===== */
+.card::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,.25),
+    transparent
+  );
+  opacity:0;
+  transition:.4s;
+}
+.card:hover::after{
+  opacity:1;
+}
+
+.action-btn{
+  background:linear-gradient(135deg,#2563eb,#4f46e5);
+  color:#fff;border:none;border-radius:30px;
+  padding:14px 46px;font-weight:600;
+  transition:.35s
+}
+.action-btn:hover{
+  transform:translateY(-4px) scale(1.05);
+  box-shadow:0 14px 30px rgba(0,0,0,.3);
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:992px){
+  .span-2{grid-column:span 4}
+  .span-3{grid-column:span 6}
+  .span-4{grid-column:span 6}
+}
+@media(max-width:576px){
+  .dashboard-title{position:static;transform:none;margin:auto}
+  .dashboard-grid{grid-template-columns:1fr}
+  .span-2,.span-3,.span-4,.span-6,.span-12{grid-column:span 1}
+}
+</style>
+</head>
+
+<body>
+<div class="container-fluid">
+
+<!-- HEADER -->
+<div class="dashboard-header">
+  <img src="./seth.jpg">
+  <div class="dashboard-title">User Dashboard</div>
+  <button id="logoutBtn" onclick="logoutUser()">Logout</button>
+</div>
+
+<div class="dashboard-grid">
+
+<!-- FIRST ROW (NO EMPTY SPACE) -->
+<div class="card center-card span-3"><small>Patient ID</small><h4 id="patientId">-</h4></div>
+<div class="card center-card span-3"><small>Patient Name</small><h4 id="patientName">-</h4></div>
+<div class="card center-card span-3" id="genderCard"><small>Gender</small><h4 id="gender">-</h4></div>
+<div class="card center-card span-3"><small>Age</small><h4 id="age">-</h4></div>
+
+<div class="card center-card span-3"><small>Email</small><h4 id="email">-</h4></div>
+<div class="card center-card span-3"><small>Phone</small><h4 id="phno">-</h4></div>
+<div class="card center-card span-3"><small>Assigned Doctor</small><h4 id="assignedDoctor">-</h4></div>
+<div class="card center-card span-3" id="riskCard"><small>Risk Level</small><div id="risk">-</div></div>
+
+<!-- LIFESTYLE -->
+<div class="card span-12">
+  <div class="section-header h-green">Lifestyle Factors</div>
+  <div class="row text-center">
+    <div class="col">Diabetic<br><b id="bmi"></b></div>
+    <div class="col">Asthma<br><b id="asthma"></b></div>
+    <div class="col">Stroke<br><b id="stroke"></b></div>
+    <div class="col">BMI Category<br><b id="bmiCategory"></b></div>
+    <div class="col">BP Category<br><b id="bpType"></b></div>
+  </div>
+</div>
+
+<!-- DATES -->
+<div class="card span-12">
+  <div class="section-header h-blue">Admission & Visits</div>
+  <div class="row text-center">
+    <div class="col">Admission<br><b id="admissionDate"></b></div>
+    <div class="col">Discharge<br><b id="dischargeDate"></b></div>
+    <div class="col">Last Visit<br><b id="lastvisitDate"></b></div>
+    <div class="col">Visits<br><b id="visitCount"></b></div>
+    <div class="col">Curing Days<br><b id="recovery"></b></div>
+  </div>
+</div>
+
+<!-- CHARTS -->
+<div class="card span-3 chart-box"><div class="section-header h-purple">Visiting Reason</div><canvas id="visitChart"></canvas></div>
+<div class="card span-3 chart-box"><div class="section-header h-orange">Cholesterol</div><canvas id="cholChart"></canvas></div>
+<div class="card span-3 chart-box"><div class="section-header h-blue">Blood Pressure</div><canvas id="bpChart"></canvas></div>
+<div class="card span-3 chart-box"><div class="section-header h-green">BMI</div><canvas id="bmiChart"></canvas></div>
+
+<!-- BOTTOM SECTIONS -->
+<div class="card span-4 center-card">
+  <div class="section-header h-rose">Disease</div>
+  <h2 id="disease">-</h2>
+</div>
+<div class="card span-4">
+  <div class="section-header h-purple">Medication</div>
+  <p id="Medication"></p>
+</div>
+<div class="card span-4">
+  <div class="section-header h-blue">Doctor’s Suggestions</div>
+  <p id="patientSuggestion"></p>
+</div>
+
+</div>
+
+<!-- ACTIONS -->
+<div class="action-bar">
+  <button id="viewReportBtn" class="action-btn">
+    <i class="bi bi-eye-fill me-2"></i>View Report
+  </button>
+  <button id="downloadReportBtn" class="action-btn">
+    <i class="bi bi-download me-2"></i>Download Report
+  </button>
+</div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.8.0/firebase-app.js";
+import { getFirestore, collection, query, where, getDocs }
+from "https://www.gstatic.com/firebasejs/12.8.0/firebase-firestore.js";
+
+/* ================= FIREBASE ================= */
+const firebaseConfig = {
+  apiKey: "AIzaSyCH9jwi3kHMe40F1gO0yRldbJfdCQoNLdo",
+  authDomain: "health-plus-c99c0.firebaseapp.com",
+  projectId: "health-plus-c99c0",
+  storageBucket: "health-plus-c99c0.firebasestorage.app",
+  messagingSenderId: "550352425349",
+  appId: "1:550352425349:web:046d1cbe6ea5cf630174ec"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const patientId =
+  sessionStorage.getItem("selectedPatientId") || // admin access
+  localStorage.getItem("patientId");              // patient login
+
+if (!patientId) {
+  alert("Patient not logged in");
+  window.location.href = "index.html";
+}
+
+
+
+/* ================= SAFE TEXT ================= */
+function setText(id, value) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = value ?? "-";
+}
+
+/* ================= GAUGE PLUGIN ================= */
+const centerTextPlugin = {
+  id: "centerText",
+  beforeDraw(chart) {
+    const { ctx, width } = chart;
+    const value = chart.config.data.datasets[0].data[0];
+    ctx.save();
+    ctx.font = "bold 22px Arial";
+    ctx.fillStyle = "#1f2937";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(value, width / 2, chart._metasets[0].data[0].y);
+    ctx.restore();
+  }
+};
+
+/* ================= CREATE GAUGE ================= */
+function createGauge(id, value, max, color) {
+  const canvas = document.getElementById(id);
+  if (!canvas) return null;
+
+  return new Chart(canvas, {
+    type: "doughnut",
+    data: {
+      datasets: [{
+        data: [value, Math.max(max - value, 0)],
+        backgroundColor: [color, "#e5e7eb"],
+        borderWidth: 0
+      }]
+    },
+    options: {
+      circumference: 180,
+      rotation: 270,
+      cutout: "75%",
+      plugins: { legend: { display: false }, tooltip: { enabled: false } }
+    },
+    plugins: [centerTextPlugin]
+  });
+}
+
+let charts = {};
+
+/* ================= LOAD DATA ================= */
+async function loadPatientDashboard() {
+  const q = query(
+    collection(db, "patient_details"),
+    where("patient_id", "==", patientId)
+  );
+
+  const snap = await getDocs(q);
+  if (snap.empty) {
+  return; 
+}
+
+
+  snap.forEach(doc => {
+    const p = doc.data();
+
+    /* ===== TEXT ===== */
+    setText("patientId", p.patient_id);
+    setText("patientName", p.patient_name);
+    setText("age", p.age);
+    setText("gender", p.gender);
+    setText("email", p.email);
+    setText("phno", p.mobile_no);
+    setText("assignedDoctor", p.assigned_doctor_name);
+    setText("risk", p.Risk_Severity_Level);
+    setText("disease", p.Heart_Disease_Type);
+    setText("Medication", p.Medication);
+    setText("patientSuggestion", p.doctor_suggestion);
+
+    setText("bmi", p.Diabetic);
+    setText("asthma", p.Asthma);
+    setText("stroke", p.Stroke);
+    setText("bmiCategory", p.BMI_Category);
+    setText("bpType", p.BP_Category);
+
+    setText("admissionDate", p.admission_date);
+    setText("dischargeDate", p.discharge_date);
+    setText("lastvisitDate", p.last_visit_date);
+    setText("visitCount", p.service_type);
+    setText("recovery", p.Expected_Curing_Days);
+
+    /* ===== CLEAR OLD CHARTS ===== */
+    Object.values(charts).forEach(c => c && c.destroy());
+    charts = {};
+
+    /* ===== VALUES FROM FIREBASE ===== */
+    const cholesterol = Number(p.Cholesterol_mg_dL) || 0;
+    const bp = Number(p.Systolic_BP) || 0;
+    const bmiVal = Number(p.BMI) || 0;
+
+    /* ===== GAUGES ===== */
+    charts.chol = createGauge("cholChart", cholesterol, 180, "#f59e0b");
+    charts.bp   = createGauge("bpChart", bp, 500, "#3b82f6");
+    charts.bmi  = createGauge("bmiChart", bmiVal, 40, "#16a34a");
+
+    /* ===== VISITING REASON BAR ===== */
+    const visitCanvas = document.getElementById("visitChart");
+    if (visitCanvas) {
+      charts.visit = new Chart(visitCanvas, {
+        type: "bar",
+        data: {
+          labels: ["Consultation", "Follow-up"],
+          datasets: [{
+            data: [
+              p.service_type === "consultation" ? 1 : 0,
+              p.service_type === "follow-up" ? 1 : 0
+            ],
+            backgroundColor: ["#6366f1", "#ec4899"]
+          }]
+        },
+        options: {
+          plugins: { legend: { display: false } },
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 1,
+              ticks: { stepSize: 1 }
+            }
+          }
+        }
+      });
+    }
+  });
+}
+
+loadPatientDashboard();
+</script>
+
+
+<script src="userdashboard.js"></script>
+<script src="auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About | HealthPlus</title>
+
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <link rel="icon" type="image/png" href="./pp.jpg">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="about.css">
+</head>
+
+<body>
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init({ duration: 1000, once: true });
+</script>
+
+<!-- NAVBAR -->
+<div id="navbar"></div>
+
+
+<!-- ================= DASHBOARDS ================= -->
+
+<!-- PATIENT REGISTER -->
+
+<!-- DOCTOR LOGIN -->
+<section id="doctorLogin" class="d-none mt-5">
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-md-4">
+        <div class="card p-4 shadow">
+          <h4 class="fw-bold text-primary text-center mb-3">Login</h4>
+          <form onsubmit="handleDoctorLogin(event)">
+            <div class="mb-3">
+              <label class="form-label">ID/NAME</label>
+              <input type="text" id="doctorId" class="form-control" placeholder="Enter ID / NAME">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Password</label>
+              <input type="password" id="doctorPassword" class="form-control" placeholder="Enter password">
+            </div>
+            <p id="loginError" class="text-danger text-center"></p>
+            <button class="btn btn-primary w-100">Login</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ================= ABOUT CONTENT ================= -->
+<div id="pageBody">
+  <div class="text-center mt-3 mb-5 mx-1" data-aos="fade-up">
+    <h1 class="fw-bold text-primary">Cardiology Excellence at HealthPlus</h1>
+    <p class="text-muted mt-2 ">
+      Advanced heart diagnostics, preventive care, and expert cardiology services designed to protect what matters most — your heart.
+    </p>
+  </div>
+  <div class="row align-items-center mb-5 mx-1">
+    <div class="col-md-6" data-aos="fade-right">
+      <h3 class="fw-bold">Specialized Cardiac Diagnostics</h3>
+      <p class="text-dark">
+        HealthPlus Cardiology Department is dedicated to early detection,
+        accurate diagnosis, and continuous monitoring of heart conditions.
+      </p>
+      <p class="text-dark">
+        We combine modern technology with experienced cardiologists to deliver
+        reliable and fast results.
+      </p>
+    </div>
+    <div class="col-md-6" data-aos="fade-left">
+      <img src="./Cardiology-Banner.webp" class="img-fluid rounded shadow">
+    </div>
+  </div>
+  <div class="mb-5 mx-1">
+    <h3 class="fw-bold text-center mb-4" data-aos="zoom-in">Our Cardiology Services</h3>
+    <div class="row g-4">
+      <div class="col-md-4" data-aos="fade-up">
+        <div class="card p-4 shadow-sm h-100 text-center">
+          <h5 class="fw-bold text-primary">ECG & Stress Tests</h5>
+          <p>Heart rhythm and stress analysis.Identifying blocked or narrowed coronary arteries Assessing exercise tolerance Detecting stress-induced heart problems Evaluating chest pain or shortness of breath</p>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="150">
+        <div class="card p-4 shadow-sm h-100 text-center">
+          <h5 class="fw-bold text-success">Echocardiography</h5>
+          <p>Detailed heart structure imaging. Echocardiography uses ultrasound imaging to assess heart structure, valve function, and blood flow, helping detect cardiac abnormalities accurately and safely.</p>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+        <div class="card p-4 shadow-sm h-100 text-center">
+          <h5 class="fw-bold text-primary">Holter Monitoring</h5>
+          <p>24-hour continuous heart tracking. Continuous and accurate heart rhythm tracking Early detection of hidden cardiac issues Expert interpretation by cardiology specialists Secure and fast digital reporting</p>
+        </div>
+      </div>
+    </div>
+  </div>
+<div class="container mb-5">
+  <div class="row g-4">
+    <div class="col-md-6" data-aos="fade-right">
+      <div class="card p-4 shadow-sm h-100">
+        <h4 class="fw-bold text-success">Our Mission</h4>
+        <p>
+          To reduce heart-related risks through early diagnosis,
+          preventive care, and continuous monitoring,
+          helping patients live healthier lives.
+        </p>
+      </div>
+    </div>
+
+    <div class="col-md-6" data-aos="fade-left">
+      <div class="card p-4 shadow-sm h-100">
+        <h4 class="fw-bold text-primary">Our Vision</h4>
+        <p>
+          To become a trusted leader in cardiac diagnostics by
+          combining innovation, expertise, and compassionate care.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ================= OUR TEAM ================= -->
+<div class="container mb-5">
+  <h3 class="fw-bold text-center mb-4" data-aos="zoom-in">
+    Our Expert Cardiology Team
+  </h3>
+
+  <div class="row g-4">
+
+    <div class="col-md-4" data-aos="fade-up">
+      <div class="card p-4 shadow-sm h-100 text-center">
+        <h5 class="fw-bold text-primary">Dr. R. Srinivas</h5>
+        <p class="text-muted mb-1">Senior Cardiologist</p>
+        <p>
+          Over 15 years of experience in diagnosing and treating
+          complex heart conditions with a patient-first approach.
+        </p>
+      </div>
+    </div>
+
+    <div class="col-md-4" data-aos="fade-up" data-aos-delay="150">
+      <div class="card p-4 shadow-sm h-100 text-center">
+        <h5 class="fw-bold text-success">Dr. Ananya Rao</h5>
+        <p class="text-muted mb-1">Cardiac Imaging Specialist</p>
+        <p>
+          Expert in echocardiography and advanced cardiac imaging,
+          ensuring precise and reliable diagnostic insights.
+        </p>
+      </div>
+    </div>
+
+    <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+      <div class="card p-4 shadow-sm h-100 text-center">
+        <h5 class="fw-bold text-primary">Dr. Karthik Verma</h5>
+        <p class="text-muted mb-1">Preventive Cardiology Consultant</p>
+        <p>
+          Focused on early detection, lifestyle guidance,
+          and long-term heart health management.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>
+<!-- ================= WHY CHOOSE US ================= -->
+<div class="container mb-5">
+  <h3 class="fw-bold text-center mb-4" data-aos="zoom-in">
+    Why Choose HealthPlus Cardiology
+  </h3>
+  <div class="row g-4">
+
+    <div class="col-md-3" data-aos="fade-up">
+      <div class="card p-4 shadow-sm h-100 text-center">
+        <h6 class="fw-bold text-success">Advanced Technology</h6>
+        <p>
+          We use state-of-the-art diagnostic equipment for accurate
+          and timely cardiac assessments.
+        </p>
+      </div>
+    </div>
+
+    <div class="col-md-3" data-aos="fade-up" data-aos-delay="100">
+      <div class="card p-4 shadow-sm h-100 text-center">
+        <h6 class="fw-bold text-primary">Expert Doctors</h6>
+        <p>
+          Highly qualified cardiologists with years of
+          clinical and diagnostic experience.
+        </p>
+      </div>
+    </div>
+
+    <div class="col-md-3" data-aos="fade-up" data-aos-delay="200">
+      <div class="card p-4 shadow-sm h-100 text-center">
+        <h6 class="fw-bold text-success">Digital Reports</h6>
+        <p>
+          Secure and fast digital access to reports
+          for easy sharing and follow-ups.
+        </p>
+      </div>
+    </div>
+
+    <div class="col-md-3" data-aos="fade-up" data-aos-delay="300">
+      <div class="card p-4 shadow-sm h-100 text-center">
+        <h6 class="fw-bold text-primary">Patient-Centric Care</h6>
+        <p>
+          Compassionate care with clear communication
+          and personalized treatment guidance.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>
+<!-- ================= FAQs ================= -->
+<div class="container mb-5">
+  <h3 class="fw-bold text-center mb-4" data-aos="zoom-in">
+    Frequently Asked Questions
+  </h3>
+
+  <div class="accordion" id="faqAccordion">
+
+    <!-- FAQ 1 -->
+    <div class="accordion-item">
+      <h2 class="accordion-header">
+        <button class="accordion-button fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+          What cardiology services does HealthPlus provide?
+        </button>
+      </h2>
+      <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+        <div class="accordion-body">
+          HealthPlus provides comprehensive cardiology services including ECG,
+          stress tests, echocardiography, Holter monitoring, heart risk assessment,
+          and preventive cardiac care using advanced diagnostic technology.
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ 2 -->
+    <div class="accordion-item">
+      <h2 class="accordion-header">
+        <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+          Do I need a referral to consult a cardiologist?
+        </button>
+      </h2>
+      <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+        <div class="accordion-body">
+          No referral is required. You can directly consult our cardiology specialists
+          for diagnosis, second opinions, or preventive heart checkups.
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ 3 -->
+    <div class="accordion-item">
+      <h2 class="accordion-header">
+        <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+          How accurate are the diagnostic reports?
+        </button>
+      </h2>
+      <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+        <div class="accordion-body">
+          Our reports are highly accurate as we use state-of-the-art medical equipment
+          combined with expert interpretation by experienced cardiologists.
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ 4 -->
+    <div class="accordion-item">
+      <h2 class="accordion-header">
+        <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+          What is Holter monitoring and who needs it?
+        </button>
+      </h2>
+      <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+        <div class="accordion-body">
+          Holter monitoring is a 24-hour continuous heart rhythm test recommended
+          for patients with irregular heartbeat, dizziness, fainting,
+          or suspected cardiac rhythm disorders.
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ 5 -->
+    <div class="accordion-item">
+      <h2 class="accordion-header">
+        <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+          Are digital reports available?
+        </button>
+      </h2>
+      <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+        <div class="accordion-body">
+          Yes. All reports are securely provided in digital format,
+          making it easy to access, download, and share with doctors when needed.
+        </div>
+      </div>
+    </div>
+    <!-- FAQ 6 -->
+    <div class="accordion-item">
+      <h2 class="accordion-header">
+        <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq6">
+          How does HealthPlus ensure patient data privacy?
+        </button>
+      </h2>
+      <div id="faq6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+        <div class="accordion-body">
+          We follow strict data protection standards to ensure patient information
+          and medical records are securely stored and accessed only by
+          authorized healthcare professionals.
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ 7 -->
+    <div class="accordion-item">
+      <h2 class="accordion-header">
+        <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq7">
+          What preventive cardiology services are offered?
+        </button>
+      </h2>
+      <div id="faq7" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+        <div class="accordion-body">
+          Preventive services include heart risk profiling, lifestyle counseling,
+          early disease detection, and continuous monitoring to reduce
+          future cardiac risks.
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ 8 -->
+    <div class="accordion-item">
+      <h2 class="accordion-header">
+        <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq8">
+          How can I book an appointment at HealthPlus?
+        </button>
+      </h2>
+      <div id="faq8" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+        <div class="accordion-body">
+          Appointments can be booked through our website or by visiting the
+          HealthPlus center. Our support team will assist you with scheduling
+          consultations and diagnostic tests.
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+  </div>
+  
+</div>
+
+</div>
+<!-- FOOTER -->
+<div id="footer"></div>
+<script>
+  const doctorLoginSection = document.getElementById("doctorLogin");
+  const footer = document.getElementById("footer");
+
+  // Safety check
+  if (doctorLoginSection && footer) {
+    const observer = new MutationObserver(() => {
+      if (!doctorLoginSection.classList.contains("d-none")) {
+        // Login dashboard is visible → hide footer
+        footer.classList.add("d-none");
+      } else {
+        // Login dashboard hidden → show footer
+        footer.classList.remove("d-none");
+      }
+    });
+
+    observer.observe(doctorLoginSection, {
+      attributes: true,
+      attributeFilter: ["class"]
+    });
+  }
+</script>
+<script src="layout.js"></script>
+<script src="login.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+

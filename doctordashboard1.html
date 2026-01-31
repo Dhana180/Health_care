@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>CardioCare Heart Institute</title>
+  <link rel="icon" href="./pp.jpg">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif
+    }
+
+    body {
+      margin: 0;
+      background: #eaf3ff
+    }
+
+    html,
+    body {
+      overflow-x: hidden
+    }
+
+    /* ================= HEADER ================= */
+    .header {
+      height: 70px;
+      background: linear-gradient(90deg, #2563eb, #4f46e5);
+      color: #fff;
+      padding: 0 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px
+    }
+
+    .header-left img {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 600
+    }
+
+    .filters {
+      display: flex;
+      gap: 10px;
+      align-items: center
+    }
+
+    .filters select {
+      padding: 6px 12px;
+      border-radius: 14px;
+      border: none;
+    }
+
+    #logoutBtn {
+      background: #fff;
+      color: #2563eb;
+      border: none;
+      border-radius: 20px;
+      padding: 6px 18px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* ================= SIDEBAR (OVERLAY) ================= */
+    .sidebar {
+      position: fixed;
+      top: 70px;
+      left: 0;
+      width: 240px;
+      height: calc(100vh - 70px);
+      background: linear-gradient(180deg, #1e3a8a, #2563eb);
+      padding: 20px 15px;
+      color: #fff;
+      transform: translateX(-260px);
+      transition: .3s ease;
+      z-index: 1000;
+    }
+
+    .sidebar h2 {
+      text-align: center;
+      margin-bottom: 30px
+    }
+
+    .menu-btn {
+      width: 100%;
+      background: rgba(255, 255, 255, .2);
+      border: none;
+      color: #fff;
+      padding: 14px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .menu-btn:hover {
+      background: #fff;
+      color: #1e3a8a;
+    }
+
+    /* ================= CONTENT ================= */
+    .content {
+      padding: 30px;
+      display: none;
+    }
+
+    /* ================= SEARCH BOX ================= */
+    .search-box {
+      max-width: 420px;
+      background: #fff;
+      padding: 22px;
+      border-radius: 18px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, .18);
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid #ccc;
+      margin: 12px 0;
+    }
+
+    .search-box button {
+      width: 100%;
+      padding: 12px;
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      font-weight: 600;
+    }
+
+    /* ================= DASHBOARD ================= */
+    .dashboard {
+      padding: 20px;
+    }
+
+    /* KPI */
+    .kpi-row {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 25px;
+      flex-wrap: wrap;
+    }
+
+    .kpi {
+      flex: 1;
+      min-width: 220px;
+      padding: 18px;
+      border-radius: 14px;
+      text-align: center;
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .yellow {
+      background: #ffc107
+    }
+
+    .blue {
+      background: #03a9f4
+    }
+
+    .pink {
+      background: #e91e63
+    }
+
+    /* ROWS */
+    .row {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 10px;
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .card-header {
+      background: #000;
+      color: #fff;
+      padding: 6px 10px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    /* CLEAN DROPDOWN STYLE */
+    .form-select-custom {
+      width: 100%;
+      height: 44px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      font-size: 14px;
+      color: #1f2937;
+      outline: none;
+      cursor: pointer;
+
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%236b7280' d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      background-size: 16px;
+    }
+
+    /* FOCUS EFFECT */
+    .form-select-custom:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, .25);
+    }
+
+    .search-box input,
+    .search-box select {
+      width: 100%;
+      height: 44px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1px solid #cbd5e1;
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+
+    /* FORCE SELECT TO BE DROPDOWN */
+    #doctorSelect {
+      height: 44px !important;
+      max-height: 44px !important;
+      overflow: hidden !important;
+    }
+
+    canvas {
+      height: 260px !important
+    }
+    
+#adminNotificationBox,
+#adminNotificationBox * {
+  color: #0f172a !important; 
+}
+
+#adminNotificationBox strong {
+  color: #1e40af !important;
+}
+
+#adminNotificationBox .notification-time {
+  color: #64748b !important;
+  font-size: 12px;
+}
+/* =====================================================
+   RESPONSIVE DESIGN – ADMIN DASHBOARD
+   ===================================================== */
+
+/* ---------- LARGE SCREENS (≥1200px) ---------- */
+@media (min-width: 1200px) {
+  .header h1 {
+    font-size: 22px;
+  }
+
+  .dashboard {
+    padding: 30px 40px;
+  }
+
+  .kpi {
+    font-size: 30px;
+  }
+
+  canvas {
+    height: 280px !important;
+  }
+}
+
+/* ---------- MEDIUM SCREENS (768px – 1199px) ---------- */
+@media (max-width: 1199px) and (min-width: 768px) {
+
+  .header {
+    padding: 0 16px;
+  }
+
+  .header h1 {
+    font-size: 18px;
+  }
+
+  .filters {
+    gap: 6px;
+  }
+
+  .filters select {
+    padding: 6px 8px;
+    font-size: 13px;
+  }
+
+  .kpi {
+    font-size: 24px;
+  }
+
+  .card {
+    min-width: 240px;
+  }
+
+  canvas {
+    height: 240px !important;
+  }
+}
+
+
+@media (max-width: 767px) {
+
+  /* HEADER */
+  .header {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .header h1 {
+    font-size: 16px;
+    text-align: center;
+    width: 100%;
+  }
+
+  .filters {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .filters select {
+    width: 32%;
+    font-size: 12px;
+  }
+
+  #logoutBtn {
+    width: 100%;
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: 220px;
+  }
+
+  /* DASHBOARD */
+  .dashboard {
+    padding: 15px;
+  }
+
+  .kpi-row {
+    gap: 12px;
+  }
+
+  .kpi {
+    font-size: 20px;
+    min-width: 100%;
+  }
+
+  /* CHART ROWS */
+  .row {
+    gap: 12px;
+  }
+
+  .card {
+    min-width: 100%;
+  }
+
+  canvas {
+    height: 220px !important;
+  }
+
+  /* SEARCH / ADD PATIENT BOX */
+  .search-box {
+    width: 100%;
+    padding: 16px;
+  }
+
+  .search-box h3 {
+    font-size: 18px;
+  }
+
+  .search-box input,
+  .search-box select,
+  .search-box button {
+    font-size: 14px;
+  }
+
+  /* NOTIFICATION DROPDOWN */
+  #adminNotificationBox {
+    width: 90vw !important;
+    right: -20px !important;
+  }
+}
+
+
+  </style>
+</head>
+
+<body>
+<div id="overlay">
+
+  <header class="header">
+    <div class="header-left">
+      <span id="burger" style="font-size:26px;cursor:pointer">&#9776;</span>
+      <img src="./seth.jpg">
+    </div>
+
+    <h1>CardioCare Heart Institute</h1>
+
+    <div class="filters">
+      <select id="yearFilter">
+        <option value="All">Year</option>
+      </select>
+      <select id="monthFilter">
+        <option value="All">Month</option>
+      </select>
+      <select id="dayFilter">
+        <option value="All">Day</option>
+      </select>
+          <div style="position:relative;cursor:pointer" onclick="toggleAdminNotifications()">
+      🔔
+      <span id="adminNotifyCount"
+        style="position:absolute;top:-6px;right:-6px;
+        background:red;color:white;border-radius:50%;
+        padding:2px 6px;font-size:12px;display:none">0</span>
+
+      <div id="adminNotificationBox"
+        style="display:none;position:absolute;top:60px;right:0;
+        width:340px;background:#fff;border-radius:14px;
+        box-shadow:0 16px 40px rgba(0,0,0,.3);
+        padding:14px;z-index:9999">
+        <h4 style="margin:0 0 10px;color:#1e40af">Admin Notifications</h4>
+        <div id="adminNotificationList"></div>
+      </div>
+    </div>
+    
+      <button id="logoutBtn" onclick="logoutUser()">Logout</button>
+    </div>
+  </header>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <h2>Reports</h2>
+    <button class="menu-btn" onclick="openRevenue()">Revenue Report</button>
+    <button class="menu-btn" onclick="openPatient()">Patient Report</button>
+    <button class="menu-btn" onclick="openDoctor()">Doctor Report</button>
+    <button class="menu-btn" onclick="openAddPatient()">Add Patient</button>
+  </aside>
+  <div class="content" id="addPatientBox" style="display:none">
+    <div class="search-box">
+      <h3>Add Patient</h3>
+      <div id="successMsg" style="
+  display:none;
+  background:#e6fffa;
+  color:#065f46;
+  padding:12px;
+  border-radius:12px;
+  font-weight:600;
+  margin-bottom:12px;
+  text-align:center;
+">
+        ✅ Assigned patient to doctor successfully
+      </div>
+      <input type="text" id="pName" placeholder="Patient Name">
+      <input type="number" id="pAge" placeholder="Age">
+
+      <select id="pGender">
+        <option value="">Select Gender</option>
+        <option>Male</option>
+        <option>Female</option>
+      </select>
+
+      <input type="email" id="pEmail" placeholder="Email">
+      <input type="text" id="pPhone" placeholder="Phone Number">
+      <input type="text" id="pSymptoms" placeholder="Symptoms">
+      <input type="text" id="pDisease" placeholder="Disease">
+
+      <select id="doctorSelect" class="form-select-custom">
+        <option value="">Assign Doctor</option>
+      </select>
+
+
+      <button onclick="addPatient()">Add Patient</button>
+    </div>
+  </div>
+
+  <!-- SEARCH CONTENT -->
+  <div class="content" id="contentArea">
+
+    <div class="search-box" id="patientBox">
+      <h3>Search Patient</h3>
+      <input type="text" id="patientId" placeholder="Enter Patient ID">
+      <button onclick="searchPatient()">Open Patient Dashboard</button>
+    </div>
+
+    <div class="search-box" id="doctorBox">
+      <h3>Search Doctor</h3>
+      <input type="text" id="doctorId" placeholder="Enter Doctor ID">
+      <button onclick="searchDoctor()">Open Doctor Dashboard</button>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <main class="dashboard" id="adminDashboard">
+
+    <div class="kpi-row">
+      <div class="kpi yellow">
+        <h4>Total Patients</h4><span id="totalPatients">0</span>
+      </div>
+      <div class="kpi blue">
+        <h4>Male</h4><span id="maleCount">0</span>
+      </div>
+      <div class="kpi pink">
+        <h4>Female</h4><span id="femaleCount">0</span>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="card">
+        <div class="card-header">Service Type</div><canvas id="serviceChart"></canvas>
+      </div>
+      <div class="card">
+        <div class="card-header">Risk Level</div><canvas id="riskChart"></canvas>
+      </div>
+      <div class="card">
+        <div class="card-header">Room Ward</div><canvas id="roomChart"></canvas>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="card">
+        <div class="card-header">Surgery</div><canvas id="surgeryChart"></canvas>
+      </div>
+      <div class="card">
+        <div class="card-header">Disease</div><canvas id="diseaseChart"></canvas>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="card">
+        <div class="card-header">Week Admissions</div><canvas id="weekChart"></canvas>
+      </div>
+      <div class="card">
+        <div class="card-header">Month Admissions</div><canvas id="monthChart"></canvas>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="auth.js"></script>
+  <script src="doctordashboard1.js"></script>
+
+  <script>
+    const sidebar = document.getElementById("sidebar");
+    const burger = document.getElementById("burger");
+    const dashboard = document.getElementById("adminDashboard");
+    const content = document.getElementById("contentArea");
+    const patientBox = document.getElementById("patientBox");
+    const doctorBox = document.getElementById("doctorBox");
+
+    let open = false;
+    burger.onclick = () => {
+      open = !open;
+      sidebar.style.transform = open ? "translateX(0)" : "translateX(-260px)";
+    };
+
+    function hideAll() {
+      content.style.display = "none";
+      patientBox.style.display = "none";
+      doctorBox.style.display = "none";
+      dashboard.style.display = "block";
+    }
+    function openPatient() {
+      dashboard.style.display = "none";
+      content.style.display = "block";
+      patientBox.style.display = "block";
+      doctorBox.style.display = "none";
+    }
+
+    function openDoctor() {
+      dashboard.style.display = "none";
+      content.style.display = "block";
+      patientBox.style.display = "none";
+      doctorBox.style.display = "block";
+    }
+  
+    function openAddPatient() {
+      document.getElementById("adminDashboard").style.display = "none";
+      document.getElementById("contentArea").style.display = "none";
+      document.getElementById("addPatientBox").style.display = "block";
+
+      loadDoctors();
+    }
+
+
+    function openRevenue() {
+      window.location.href = "Revenuedashboard.html";
+    }
+
+    function searchPatient() {
+      const id = document.getElementById("patientId").value.trim();
+      if (!id) return alert("Enter Patient ID");
+      sessionStorage.setItem("selectedPatientId", id);
+      window.location.href = "userdashboard.html";
+    }
+
+    function searchDoctor() {
+      const id = document.getElementById("doctorId").value.trim();
+      if (!id) return alert("Enter Doctor ID");
+      window.location.href = "admindashboard.html?doctorId=" + id;
+    }
+
+    function logoutUser() {
+      // ONLY remove session keys, NOT data keys (like notifications/newPatients)
+      localStorage.removeItem("userRole");
+      localStorage.removeItem("loggedDoctorId");
+      localStorage.removeItem("patientId");
+      sessionStorage.clear(); // Safe to clear all session storage
+      window.location.href = "index.html";
+    }
+    function addPatient() {
+      const name = document.getElementById("pName").value.trim();
+      const age = document.getElementById("pAge").value;
+      const gender = document.getElementById("pGender").value;
+      const disease = document.getElementById("pDisease").value;
+      const doctorName = document.getElementById("doctorSelect").value;
+      if (!name || !doctorName) {
+        alert("Please enter patient name and assign a doctor");
+        return;
+      }
+
+      // 1️⃣ READ existing notifications
+      const notifications =
+        JSON.parse(localStorage.getItem("doctorNotifications")) || [];
+
+      // 2️⃣ ADD new notification
+      notifications.push({
+        doctor: doctorName, // MUST exactly match doctor name
+        message: `Patient ${name} is assigned to you`,
+        time: new Date().toLocaleString()
+      });
+
+      // 3️⃣ SAVE back to localStorage
+      localStorage.setItem(
+        "doctorNotifications",
+        JSON.stringify(notifications)
+      );
+
+      // 4️⃣ SAVE NEW PATIENT DATA TO LOCAL STORAGE (Simulating DB Update)
+      // We need the Doctor ID, not just the name. 
+      // We assume 'doctors' global array is available from doctordashboard1.js
+      let assignedDoctorId = null;
+      if (typeof doctors !== 'undefined' && Array.isArray(doctors)) {
+        const docObj = doctors.find(d => d.Name === doctorName);
+        if (docObj) assignedDoctorId = docObj.doctor_id;
+      }
+
+      const newPatient = {
+        patient_id: Math.floor(Math.random() * 100000), // Random ID
+        patient_name: name,
+        age: age,
+        gender: gender,
+        Heart_Disease_Type: disease,
+        Risk_Severity_Level: "Moderate", // Default
+        room_ward: "General", // Default
+        Assigned_doctor_id: assignedDoctorId, // Important for Doctor View
+        admission_year: new Date().getFullYear().toString(),
+        admission_month_name: new Date().toLocaleString('default', { month: 'long' }),
+        admission_day: new Date().toLocaleDateString('en-US', { weekday: 'long' })
+      };
+
+      const currentNewPatients = JSON.parse(localStorage.getItem("newPatients")) || [];
+      currentNewPatients.push(newPatient);
+      localStorage.setItem("newPatients", JSON.stringify(currentNewPatients));
+
+
+      // 5️⃣ SHOW success message
+      const msg = document.getElementById("successMsg");
+      msg.style.display = "block";
+      setTimeout(() => {
+        msg.style.display = "none";
+      }, 3000);
+
+      // 6️⃣ CLEAR form
+      document.getElementById("pName").value = "";
+      document.getElementById("pAge").value = "";
+      document.getElementById("pGender").value = "";
+      document.getElementById("pEmail").value = "";
+      document.getElementById("pPhone").value = "";
+      document.getElementById("pSymptoms").value = "";
+      document.getElementById("pDisease").value = "";
+      document.getElementById("doctorSelect").value = "";
+    }
+  </script>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.8.0/firebase-app.js";
+  import {
+    getFirestore,
+    collection,
+    onSnapshot,
+    query,
+    where,
+    getDocs,
+    updateDoc,
+    doc
+  } from "https://www.gstatic.com/firebasejs/12.8.0/firebase-firestore.js";
+const firebaseConfig = {
+  apiKey: "AIzaSyCH9jwi3kHMe40F1gO0yRldbJfdCQoNLdo",
+  authDomain: "health-plus-c99c0.firebaseapp.com",
+  projectId: "health-plus-c99c0",
+  storageBucket: "health-plus-c99c0.firebasestorage.app",
+  messagingSenderId: "550352425349",
+  appId: "1:550352425349:web:046d1cbe6ea5cf630174ec"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const countEl = document.getElementById("adminNotifyCount");
+const listEl  = document.getElementById("adminNotificationList");
+
+const q = query(
+  collection(db, "admin_notifications"),
+  where("read", "==", false)
+);
+
+onSnapshot(q, (snapshot) => {
+  listEl.innerHTML = "";
+
+  if (snapshot.size > 0) {
+    countEl.style.display = "block";
+    countEl.textContent = snapshot.size;
+  } else {
+    countEl.style.display = "none";
+  }
+
+snapshot.forEach(doc => {
+  const n = doc.data();
+
+  const div = document.createElement("div");
+  div.className = "notification-item";
+
+  let html = "";
+
+  if (n.type === "appointment_booking") {
+    html = `
+      <div style="border-left:4px solid #2563eb;padding-left:10px">
+        <strong>📅 Appointment Booked</strong><br>
+        Patient: <b>${n.patient_name}</b><br>
+        Doctor: <b>${n.doctor_name}</b><br>
+        Date: ${n.appointment_date}<br>
+        Time: ${n.appointment_time}<br>
+        <div class="notification-time">
+          ${new Date(n.created_at).toLocaleString()}
+        </div>
+      </div>
+    `;
+  }
+
+  else if (n.type === "PATIENT_ADDED") {
+    html = `
+      <div style="border-left:4px solid #16a34a;padding-left:10px">
+        <strong>🩺 New Patient Assigned</strong><br>
+        Patient: <b>${n.patient_name}</b><br>
+        Doctor: <b>${n.doctor_name}</b>
+        ${n.doctor_id ? `(${n.doctor_id})` : ""}<br>
+        <div class="notification-time">
+          ${new Date(n.created_at).toLocaleString()}
+        </div>
+      </div>
+    `;
+  }
+
+  // fallback (optional, safe)
+  else {
+    html = `
+      <div>
+        <strong>🔔 Notification</strong><br>
+        ${n.message || ""}
+      </div>
+    `;
+  }
+
+  div.innerHTML = html;
+  listEl.appendChild(div);
+});
+});
+let isNotificationOpen = false;
+
+async function toggleAdminNotifications() {
+  const box = document.getElementById("adminNotificationBox");
+
+  // ================= OPEN =================
+  if (!isNotificationOpen) {
+    box.style.display = "block";
+    isNotificationOpen = true;
+    return; // ⛔ DO NOT mark read here
+  }
+
+  // ================= CLOSE =================
+  box.style.display = "none";
+  isNotificationOpen = false;
+
+  // ✅ NOW mark all unread notifications as read
+  const unreadQuery = query(
+    collection(db, "admin_notifications"),
+    where("read", "==", false)
+  );
+
+  const snapshot = await getDocs(unreadQuery);
+
+  for (const docSnap of snapshot.docs) {
+    await updateDoc(doc(db, "admin_notifications", docSnap.id), {
+      read: true
+    });
+  }
+}
+window.toggleAdminNotifications = toggleAdminNotifications;
+</script>
+</body>
+</html>
